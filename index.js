@@ -18,6 +18,7 @@ import globalConfig from "./Assets/Global/config.mjs";
 import logger from "./src/utils/logger.mjs";
 import "./src/utils/Command.mjs";
 import boxen from "boxen";
+import http from "http";
 
 let aio = `Welcome to ${"Console".blue.bold} by ${
   "ALL IN ONE | Development".red
@@ -70,3 +71,14 @@ mongoose
     if (count) logger(`Loading ${count}/${clients.length} Clients...`.magenta);
   })
   .catch((e) => logger(e, "error")); //? logging error if occurs
+
+//? HTTP Server để mở port cho Render không bị timeout
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Bot is alive!");
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  logger(`Server is listening on port ${PORT}`.green);
+});
