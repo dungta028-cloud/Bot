@@ -5,7 +5,7 @@ import birthday from '../../Prefix/Misc/birthday.mjs'
 export default {
   data: new SlashCommandBuilder()
     .setName('birthday')
-    .setDescription('manage your birthday or view upcoming birthdays'),
+    .setDescription('Háp pi bớt đây'),
   category: "Misc",
   cooldown: 10,
   run: async ({ interaction, client, err, guildData }) => {
